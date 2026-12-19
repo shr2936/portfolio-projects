@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected projects</title>
+<style>
+  :root { --bg:#f7f6f2; --card:#fff; --text:#1c1b19; --muted:#5f5b53; --accent:#1f5c4d; --line:#e3e0d8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141513; --card:#1d1f1c; --text:#ecebe6; --muted:#a9a69d; --accent:#7fc4ae; --line:#31342f; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui, sans-serif; }
+  header, main { max-width:1100px; margin:auto; padding:24px; }
+  h1 { font-size:2rem; margin:32px 0 4px; }
+  header p { color:var(--muted); margin:0; }
+  main { display:grid; gap:24px; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); }
+  article { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  img { width:100%; aspect-ratio:16/10; object-fit:contain; background:#fff; border-bottom:1px solid var(--line); }
+  article div { padding:16px 20px 20px; }
+  h2 { font-size:1.2rem; margin:2px 0 8px; }
+  .domain { color:var(--accent); font-size:.85rem; font-weight:600; margin:0; }
+  ul { padding-left:18px; color:var(--muted); }
+  .stack span { display:inline-block; border:1px solid var(--line); border-radius:99px; padding:1px 10px; margin:0 6px 6px 0; font-size:.8rem; }
+  a { color:var(--accent); font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Selected projects</h1>
+  <p>AI tooling, backend, frontend, full-stack and product work. Each one runs locally without API keys.</p>
+</header>
+<main>
+<article>
+  <img src="images/llm-support-assistant.png" alt="Screenshot of LLM Support Assistant" loading="lazy">
+  <div><p class="domain">LLM applications / retrieval</p><h2>LLM Support Assistant</h2>
+  <p>Drafts cited support replies from a knowledge base, abstains when retrieval is weak, and routes every draft to human review. Runs offline; optional Claude provider.</p><ul><li>Hybrid BM25 + local ONNX embeddings, with an eval that reports where the hybrid loses to dense alone</li><li>Streamed drafts with validated, clickable citations and a human review queue feeding a quality dashboard</li><li>Abstention thresholds calibrated on a dev split and reported on held-out questions, including the generalisation gap</li></ul><p class="stack"><span>Python</span><span>FastAPI</span><span>fastembed (ONNX)</span><span>SQLite</span><span>React</span><span>TypeScript</span><span>Vite</span><span>pytest</span><span>Vitest</span><span>Playwright</span><span>Anthropic SDK</span></p><a class="code" href="https://github.com/shr2936/llm-support-assistant">Code and write-up</a></div>
+</article>
+<article>
+  <img src="images/mcp-agent-evalkit.png" alt="Screenshot of MCP Agent EvalKit" loading="lazy">
+  <div><p class="domain">AI developer tooling</p><h2>MCP Agent EvalKit</h2>
+  <p>A guarded MCP server for code-repository tools and an offline-testable agent eval harness that scores success, tool accuracy and safety, with a regression gate.</p><ul><li>MCP stdio server with traversal, symlink and junction containment, read-only tests, allow-listed commands and timeouts</li><li>21 tasks graded by hidden tests and file state, with agent safety scored separately from guardrail integrity</li><li>Scripted reference and attacker runs gate regressions without an API key; optional Claude provider</li></ul><p class="stack"><span>Python</span><span>Model Context Protocol</span><span>pytest</span><span>Anthropic SDK</span><span>GitHub Actions</span></p><a class="code" href="https://github.com/shr2936/mcp-agent-evalkit">Code and write-up</a></div>
+</article>
+<article>
+  <img src="images/fanout-gateway.png" alt="Screenshot of fanout-gateway" loading="lazy">
+  <div><p class="domain">Backend performance and observability</p><h2>fanout-gateway</h2>
+  <p>A .NET 10 aggregation gateway over flaky synthetic fare providers, with hedging, circuit breaking, coalescing and measured before/after benchmarks.</p><ul><li>Latency budget with partial results, hedged requests and bounded retries under a shared extra-load budget</li><li>Hand-written circuit breaker and request coalescing, tested with fake time</li><li>OpenTelemetry metrics and traces, live dashboard, and a repeated open-loop benchmark</li></ul><p class="stack"><span>C#</span><span>.NET 10</span><span>ASP.NET Core</span><span>OpenTelemetry</span><span>Prometheus</span><span>xUnit</span></p><a class="code" href="https://github.com/shr2936/fanout-gateway">Code and write-up</a></div>
+</article>
+<article>
+  <img src="images/voice-notes-studio.png" alt="Screenshot of Voice Notes Studio" loading="lazy">
+  <div><p class="domain">Frontend engineering</p><h2>Voice Notes Studio</h2>
+  <p>Offline-first voice recorder in React and TypeScript with a headless audio core, waveforms, IndexedDB storage, full keyboard and screen-reader support, and three languages including right-to-left.</p><ul><li>Framework-agnostic recorder and player core driven by an explicit state machine, with races tested using fakes</li><li>Virtualized listbox that keeps 13 DOM rows for 2,000 recordings while staying keyboard navigable</li><li>Automated gates: unit tests, Playwright with fake media devices, axe checks and a bundle-size budget</li></ul><p class="stack"><span>React</span><span>TypeScript</span><span>Vite</span><span>Web Audio</span><span>MediaRecorder</span><span>IndexedDB</span><span>Web Workers</span><span>Vitest</span><span>Playwright</span></p><a class="code" href="https://github.com/shr2936/voice-notes-studio">Code and write-up</a></div>
+</article>
+<article>
+  <img src="images/incident-board.png" alt="Screenshot of Real-time incident response board" loading="lazy">
+  <div><p class="domain">Full-stack / real-time systems</p><h2>Real-time incident response board</h2>
+  <p>Collaborative incident board with live WebSocket sync, optimistic UI with version-based conflict handling, idempotent writes, reconnect replay and server-enforced roles. React, Node, SQLite.</p><ul><li>One server write path for HTTP and WebSocket: validation, roles, version check and idempotency in a single SQLite transaction</li><li>Reconnect replays missed events from an append-only log and resends queued writes without duplicating them</li><li>Tests cover conflicts, lost acknowledgements, permission bypass attempts and a two-browser Playwright run</li></ul><p class="stack"><span>TypeScript</span><span>React</span><span>Node.js</span><span>Express</span><span>WebSocket</span><span>SQLite</span><span>Zod</span><span>Vitest</span><span>Playwright</span></p><a class="code" href="https://github.com/shr2936/incident-board">Code and write-up</a></div>
+</article>
+<article>
+  <img src="images/experiment-decision-kit.png" alt="Screenshot of Experiment Decision Kit" loading="lazy">
+  <div><p class="domain">Product management</p><h2>Experiment Decision Kit</h2>
+  <p>Product case study plus a browser tool that plans A/B tests, checks data quality and guardrails, and writes a ship / iterate / stop memo. Statistics verified against SciPy and statsmodels.</p><ul><li>Case study for a fictional travel price-drop alert: PRD, metric tree, rollout and risks</li><li>Worked synthetic example where a sample ratio mismatch and a harmed guardrail block shipping</li><li>A/A simulations: 5.05% false positives with one look, 21.22% with 14 peeks</li></ul><p class="stack"><span>TypeScript</span><span>Vite</span><span>Vitest</span><span>Playwright</span><span>Python (reference values)</span></p><a class="code" href="https://github.com/shr2936/experiment-decision-kit">Code and write-up</a></div>
+</article>
+</main>
+</body>
+</html>
